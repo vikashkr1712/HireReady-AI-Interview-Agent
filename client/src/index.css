@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* ── Water flow: hero background gradient shift ── */
+@keyframes waterFlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.hero-water-bg {
+  background: linear-gradient(
+    135deg,
+    #e0fff8 0%,
+    #f0f4ff 25%,
+    #e8f0ff 50%,
+    #f5e8ff 75%,
+    #e0fff8 100%
+  );
+  background-size: 400% 400%;
+  animation: waterFlow 10s ease infinite;
+}
+
+/* ── Blob drift animations ── */
+@keyframes blobDrift1 {
+  0%   { transform: translate(0px, 0px)   scale(1); }
+  25%  { transform: translate(40px, -30px) scale(1.08); }
+  50%  { transform: translate(-20px, 40px) scale(0.95); }
+  75%  { transform: translate(30px, 20px)  scale(1.05); }
+  100% { transform: translate(0px, 0px)   scale(1); }
+}
+
+@keyframes blobDrift2 {
+  0%   { transform: translate(0px, 0px)    scale(1); }
+  33%  { transform: translate(-30px, 25px) scale(1.1); }
+  66%  { transform: translate(25px, -35px) scale(0.9); }
+  100% { transform: translate(0px, 0px)    scale(1); }
+}
+
+@keyframes blobDrift3 {
+  0%   { transform: translate(0px, 0px)   scale(1); }
+  40%  { transform: translate(20px, 30px) scale(1.12); }
+  80%  { transform: translate(-30px, -10px) scale(0.92); }
+  100% { transform: translate(0px, 0px)   scale(1); }
+}
+
+.blob-1 { animation: blobDrift1 14s ease-in-out infinite; will-change: transform; }
+.blob-2 { animation: blobDrift2 18s ease-in-out infinite; will-change: transform; }
+.blob-3 { animation: blobDrift3 11s ease-in-out infinite; will-change: transform; }
+
+/* ── Wave divider — seamless: element is 200% wide, translate -50% = 1 cycle ── */
+@keyframes waveMove1 {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes waveMove2 {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.wave-anim-1 { animation: waveMove1 9s linear infinite; will-change: transform; }
+.wave-anim-2 { animation: waveMove2 14s linear infinite; will-change: transform; }
+
+/* ── CTA banner flowing gradient ── */
+@keyframes ctaFlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.cta-water-gradient {
+  background: linear-gradient(135deg, #2dd4bf, #06b6d4, #818cf8, #a78bfa, #34d399, #2dd4bf);
+  background-size: 300% 300%;
+  animation: ctaFlow 7s ease infinite;
+}
