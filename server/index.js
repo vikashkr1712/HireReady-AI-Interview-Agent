@@ -11,10 +11,31 @@ import paymentRouter from "./routes/payment.route.js"
 import executeRouter from "./routes/execute.route.js"
 
 const app = express()
-app.use(cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
-    credentials: true
-}))
+
+// Allow the deployed Vercel URL and local dev; split by comma for multiple origins
+const allowedOrigins = (
+    process.env.CLIENT_URL
+        ? process.env.CLIENT_URL.split(",").map(o => o.trim())
+        : []
+).concat(["http://localhost:5173", "http://localhost:3000"]);
+
+const corsOptions = {
+    origin: (origin, callback) => {
+        // Allow requests with no origin (mobile apps, curl, Postman)
+        if (!origin) return callback(null, true);
+        if (allowedOrigins.includes(origin)) return callback(null, true);
+        return callback(new Error(`CORS: origin ${origin} not allowed`));
+    },
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+};
+
+app.use(cors(corsOptions))
+
+// Explicitly handle CORS preflight for all routes (required for multipart/file uploads)
+// Must use the same corsOptions so credentials & origin are validated on preflight too
+app.options("*", cors(corsOptions))
 
 app.use(express.json())
 app.use(cookieParser())

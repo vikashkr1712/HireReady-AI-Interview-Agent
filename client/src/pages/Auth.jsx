@@ -3,7 +3,7 @@ import { BsRobot } from "react-icons/bs";
 import { IoSparkles } from "react-icons/io5";
 import { motion } from "motion/react"
 import { FcGoogle } from "react-icons/fc";
-import { signInWithPopup } from 'firebase/auth';
+import { signInWithPopup, signOut } from 'firebase/auth';
 import { auth, provider } from '../utils/firebase';
 import axios from 'axios';
 import { ServerUrl } from '../App';
@@ -16,6 +16,7 @@ function Auth({isModel = false}) {
 
     const handleGoogleAuth = async () => {
         try {
+            await signOut(auth)
             const response = await signInWithPopup(auth,provider)
             let User = response.user
             let name = User.displayName

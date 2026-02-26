@@ -1,6 +1,18 @@
 import genToken from "../config/token.js"
 import User from "../models/user.model.js"
 
+// Detect production: trust NODE_ENV=production OR when CLIENT_URL is an https address
+// This prevents silent cookie failures when NODE_ENV is not explicitly set on the host
+const isProduction = () =>
+    process.env.NODE_ENV === "production" ||
+    (process.env.CLIENT_URL && process.env.CLIENT_URL.startsWith("https"));
+
+const cookieOptions = () => ({
+    httpOnly: true,
+    secure: isProduction(),
+    sameSite: isProduction() ? "none" : "lax",
+    maxAge: 7 * 24 * 60 * 60 * 1000
+});
 
 export const googleAuth = async (req,res) => {
     try {
@@ -17,16 +29,9 @@ export const googleAuth = async (req,res) => {
             await user.save();
         }
         let token = await genToken(user._id)
-        res.cookie("token" , token , {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
-            maxAge: 7 * 24 * 60 * 60 * 1000
-        })
+        res.cookie("token" , token , cookieOptions())
 
         return res.status(200).json(user)
-
-
 
     } catch (error) {
         return res.status(500).json({message:`Google auth error ${error}`})
@@ -36,7 +41,9 @@ export const googleAuth = async (req,res) => {
 
 export const logOut = async (req,res) => {
     try {
-        await res.clearCookie("token")
+        // Must pass the same attributes used when setting the cookie, otherwise
+        // the browser ignores the clear instruction in cross-origin setups
+        res.clearCookie("token", cookieOptions())
         return res.status(200).json({message:"LogOut Successfully"})
     } catch (error) {
          return res.status(500).json({message:`Logout error ${error}`})
