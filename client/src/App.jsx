@@ -7,7 +7,7 @@ import { setUserData } from './redux/userSlice'
 
 // Lazy-load every page so the initial JS bundle is minimal
 const Home            = lazy(() => import('./pages/Home'))
-const Auth            = lazy(() => import('./pages/auth'))
+const Auth            = lazy(() => import('./pages/Auth'))
 const InterviewPage   = lazy(() => import('./pages/InterviewPage'))
 const InterviewHistory= lazy(() => import('./pages/InterviewHistory'))
 const Pricing         = lazy(() => import('./pages/Pricing'))
