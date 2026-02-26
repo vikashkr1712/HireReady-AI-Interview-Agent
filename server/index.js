@@ -34,8 +34,8 @@ const corsOptions = {
 app.use(cors(corsOptions))
 
 // Explicitly handle CORS preflight for all routes (required for multipart/file uploads)
-// Must use the same corsOptions so credentials & origin are validated on preflight too
-app.options("*", cors(corsOptions))
+// Express 5 dropped the "*" wildcard — use "(.*)" instead
+app.options("/(.*)", cors(corsOptions))
 
 app.use(express.json())
 app.use(cookieParser())
